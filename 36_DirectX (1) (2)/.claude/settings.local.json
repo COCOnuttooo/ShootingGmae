@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(powershell.exe -Command \"Get-ChildItem ''C:\\\\Users\\\\Park\\\\Desktop\\\\ShootingGame\\\\36_DirectX \\(1\\)\\\\x64\\\\Debug\\\\*.exe'' | Select-Object Name, LastWriteTime, Length\")",
+      "Bash(msbuild:*)",
+      "Bash(powershell.exe -Command \"& ''C:\\\\Program Files\\\\Microsoft Visual Studio\\\\2022\\\\Community\\\\MSBuild\\\\Current\\\\Bin\\\\MSBuild.exe'' ''C:\\\\Users\\\\Park\\\\Desktop\\\\ShootingGame\\\\36_DirectX \\(1\\)\\\\36_DirectX.sln'' /p:Configuration=Debug /p:Platform=x64 /nologo /v:minimal 2>&1\")",
+      "Bash(Select-String -Pattern \"error|Build succeeded|Build FAILED\")",
+      "WebSearch",
+      "Bash(powershell.exe -Command \"Get-ChildItem ''C:\\\\Users\\\\Park\\\\Desktop\\\\ShootingGame\\\\36_DirectX \\(1\\)\\\\_Texture'' -Recurse | Select-Object FullName\")",
+      "Bash(powershell.exe -Command \"Get-ChildItem ''C:\\\\Users\\\\Park\\\\Desktop\\\\ShootingGame\\\\36_DirectX \\(1\\)\\\\Project\\\\_Texture'' -Recurse | Select-Object Name\")",
+      "Bash(find:*)",
+      "Bash(ls:*)",
+      "Bash(powershell.exe -Command \"& ''C:\\\\Program Files\\\\Microsoft Visual Studio\\\\2022\\\\Community\\\\MSBuild\\\\Current\\\\Bin\\\\MSBuild.exe'' ''C:\\\\Users\\\\Park\\\\Desktop\\\\ShootingGame\\\\36_DirectX \\(1\\) \\(2\\)\\\\36_DirectX.sln'' /p:Configuration=Debug /p:Platform=x64 /nologo /v:minimal 2>&1\")",
+      "Bash(powershell.exe:*)",
+      "WebFetch(domain:github.com)",
+      "Bash(cmd.exe /c \"where msbuild 2>nul || dir /s /b \"\"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\2022\\\\*msbuild.exe\"\" 2>nul || dir /s /b \"\"C:\\\\Program Files \\(x86\\)\\\\Microsoft Visual Studio\\\\2022\\\\*msbuild.exe\"\" 2>nul\")",
+      "Bash(cmd.exe /c:*)",
+      "Bash(where:*)",
+      "Bash(cmd /c:*)",
+      "Bash(dir \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\2022\\\\*\")",
+      "Bash(dir \"C:\\\\Program Files \\(x86\\)\\\\Microsoft Visual Studio\\\\2022\\\\*\")"
+    ]
+  }
+}

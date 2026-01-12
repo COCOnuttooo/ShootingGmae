@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <ProjectOutputs>
+    <ProjectOutput>
+      <FullPath>C:\Users\Park\Desktop\ShootingGame\36_DirectX (1) (2)\x64\Debug\Project.exe</FullPath>
+    </ProjectOutput>
+  </ProjectOutputs>
+  <ContentFiles>
+    <ContentFile>
+      <FullPath>C:\Users\Park\Desktop\ShootingGame\36_DirectX (1) (2)\x64\Debug\PixelLine.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>C:\Users\Park\Desktop\ShootingGame\36_DirectX (1) (2)\x64\Debug\PixelTexture.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>C:\Users\Park\Desktop\ShootingGame\36_DirectX (1) (2)\x64\Debug\PixelTutorial.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>C:\Users\Park\Desktop\ShootingGame\36_DirectX (1) (2)\x64\Debug\VertexLine.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>C:\Users\Park\Desktop\ShootingGame\36_DirectX (1) (2)\x64\Debug\VertexTexture.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>C:\Users\Park\Desktop\ShootingGame\36_DirectX (1) (2)\x64\Debug\VertexTutorial.cso</FullPath>
+    </ContentFile>
+  </ContentFiles>
+  <SatelliteDlls />
+  <NonRecipeFileRefs />
+</Project>
