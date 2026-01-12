@@ -3,47 +3,37 @@
 
 ShootingRightUI::ShootingRightUI()
 {
-    // Layout constants for right panel
-    float rightPanelCenterX = WIN_WIDTH - UI_SECTION_WIDTH * 0.5f;
-    float panelPadding = UI_SECTION_WIDTH * 0.05f;
-    float usableWidth = UI_SECTION_WIDTH - 2.0f * panelPadding;
-
     // Background panel - covers entire right UI area
     BackgroundPanel = new Object(L"BackSky.png");
     Vector2 bgTexSize = BackgroundPanel->GetTextureSize();
     BackgroundPanel->scale.x = UI_SECTION_WIDTH / bgTexSize.x;
     BackgroundPanel->scale.y = WIN_HEIGHT / bgTexSize.y;
-    BackgroundPanel->translation.x = rightPanelCenterX;
-    BackgroundPanel->translation.y = WIN_HEIGHT * 0.5f;
+    BackgroundPanel->translation.x = UI_RIGHT_CENTER_X;
+    BackgroundPanel->translation.y = UI_POS_50_PERCENT;
 
     // Interior images (Seat.png) - stretched to fill panel
     InteriorImage_Idle = new Object(L"Seat.png");
     InteriorImage_Alert = new Object(L"Seat.png");
 
     Vector2 interiorTexSize = InteriorImage_Idle->GetTextureSize();
-
-    // Stretch to fill the usable width and center portion of panel
-    float interiorTargetWidth = usableWidth;
-    float interiorTargetHeight = WIN_HEIGHT * 0.7f;
-
-    float interiorScaleX = interiorTargetWidth / interiorTexSize.x;
-    float interiorScaleY = interiorTargetHeight / interiorTexSize.y;
+    float interiorScaleX = UI_PANEL_USABLE_WIDTH / interiorTexSize.x;
+    float interiorScaleY = UI_POS_70_PERCENT / interiorTexSize.y;
 
     InteriorImage_Idle->scale.x = interiorScaleX;
     InteriorImage_Idle->scale.y = interiorScaleY;
-    InteriorImage_Idle->translation.x = rightPanelCenterX;
-    InteriorImage_Idle->translation.y = WIN_HEIGHT * 0.5f;
+    InteriorImage_Idle->translation.x = UI_RIGHT_CENTER_X;
+    InteriorImage_Idle->translation.y = UI_POS_50_PERCENT;
 
     InteriorImage_Alert->scale.x = interiorScaleX;
     InteriorImage_Alert->scale.y = interiorScaleY;
-    InteriorImage_Alert->translation.x = rightPanelCenterX;
-    InteriorImage_Alert->translation.y = WIN_HEIGHT * 0.5f;
+    InteriorImage_Alert->translation.x = UI_RIGHT_CENTER_X;
+    InteriorImage_Alert->translation.y = UI_POS_50_PERCENT;
 
     // Monitor screen (kept for potential future use but not rendered)
     MonitorScreen = new Object(L"Spaceship_Interior.png");
-    MonitorScreen->scale.x = usableWidth * 0.5f / MonitorScreen->GetTextureSize().x;
+    MonitorScreen->scale.x = UI_PANEL_USABLE_WIDTH * 0.5f / MonitorScreen->GetTextureSize().x;
     MonitorScreen->scale.y = MonitorScreen->scale.x;
-    MonitorScreen->translation.x = rightPanelCenterX;
+    MonitorScreen->translation.x = UI_RIGHT_CENTER_X;
     MonitorScreen->translation.y = WIN_HEIGHT * 0.12f;
 
     // Fonts with improved sizes for better readability
@@ -59,7 +49,7 @@ ShootingRightUI::ShootingRightUI()
         DWRITE_PARAGRAPH_ALIGNMENT_CENTER,
         DWRITE_TEXT_ALIGNMENT_CENTER);
 
-    FONT->Add("spawnCounter", L"D2Coding", Vector3(1.0f, 1.0f, 1.0f), 28.0f,
+    FONT->Add("spawnCounter", L"D2Coding", Vector3(1.0f, 1.0f, 1.0f), FONT_SIZE_UI_COUNTER,
         DWRITE_PARAGRAPH_ALIGNMENT_CENTER,
         DWRITE_TEXT_ALIGNMENT_CENTER);
 
@@ -71,8 +61,7 @@ ShootingRightUI::ShootingRightUI()
     RightCharacterImages1->SetHitAnimPlay();
 
     // Gauge setup - positioned at bottom of panel with proper scaling
-    float gaugeY = WIN_HEIGHT * 0.1f;
-    float gaugeWidth = usableWidth * 0.85f;
+    float gaugeWidth = UI_PANEL_USABLE_WIDTH * 0.85f;
     float gaugeHeight = WIN_HEIGHT * 0.08f;
 
     for (int i = 8; i > 0; i--)
@@ -82,8 +71,8 @@ ShootingRightUI::ShootingRightUI()
 
         Gauge->scale.x = gaugeWidth / gaugeTexSize.x;
         Gauge->scale.y = gaugeHeight / gaugeTexSize.y;
-        Gauge->translation.x = rightPanelCenterX;
-        Gauge->translation.y = gaugeY;
+        Gauge->translation.x = UI_RIGHT_CENTER_X;
+        Gauge->translation.y = UI_POS_10_PERCENT;
         Gauges.push_back(Gauge);
     }
 }
@@ -267,13 +256,9 @@ void ShootingRightUI::PostRender()
         }
 
         // Position at top of right panel, centered horizontally
-        float rightPanelCenterX = WIN_WIDTH - UI_SECTION_WIDTH * 0.5f;
-        float panelPadding = UI_SECTION_WIDTH * 0.05f;
-        float usableWidth = UI_SECTION_WIDTH - 2.0f * panelPadding;
-
         // Direct2D uses top-left origin, so small Y = top of screen
-        Vector2 counterPos = { rightPanelCenterX - usableWidth * 0.5f, 30.0f };
-        Vector2 counterSize = { usableWidth, 50.0f };
+        Vector2 counterPos = { UI_RIGHT_CENTER_X - UI_PANEL_USABLE_WIDTH * 0.5f, 30.0f };
+        Vector2 counterSize = { UI_PANEL_USABLE_WIDTH, 50.0f };
         FONT->RenderText(spawnText, "spawnCounter", counterPos, counterSize);
     }
 }

@@ -3,44 +3,29 @@
 
 ShootingLeftUI::ShootingLeftUI()
 {
-    // Layout constants for left panel
-    float panelCenterX = UI_SECTION_WIDTH * 0.5f;
-    float panelPadding = UI_SECTION_WIDTH * 0.05f;
-    float usableWidth = UI_SECTION_WIDTH - 2.0f * panelPadding;
-
     // Background panel - covers entire left UI area
     BackgroundPanel = new Object(L"BackSky.png");
     Vector2 bgTexSize = BackgroundPanel->GetTextureSize();
     BackgroundPanel->scale.x = UI_SECTION_WIDTH / bgTexSize.x;
     BackgroundPanel->scale.y = WIN_HEIGHT / bgTexSize.y;
-    BackgroundPanel->translation.x = panelCenterX;
-    BackgroundPanel->translation.y = WIN_HEIGHT * 0.5f;
+    BackgroundPanel->translation.x = UI_LEFT_CENTER_X;
+    BackgroundPanel->translation.y = UI_POS_50_PERCENT;
 
     // Character face - stretched to fill upper portion of panel
     CharacterFace = new Object(L"GirlStanding.png");
     Vector2 faceTexSize = CharacterFace->GetTextureSize();
-
-    // Stretch to fill the usable width and upper portion of panel
-    float faceTargetWidth = usableWidth;
-    float faceTargetHeight = WIN_HEIGHT * 0.75f;
-
-    CharacterFace->scale.x = faceTargetWidth / faceTexSize.x;
-    CharacterFace->scale.y = faceTargetHeight / faceTexSize.y;
-    CharacterFace->translation.x = panelCenterX;
-    CharacterFace->translation.y = WIN_HEIGHT * 0.55f;
+    CharacterFace->scale.x = UI_PANEL_USABLE_WIDTH / faceTexSize.x;
+    CharacterFace->scale.y = UI_POS_75_PERCENT / faceTexSize.y;
+    CharacterFace->translation.x = UI_LEFT_CENTER_X;
+    CharacterFace->translation.y = UI_POS_55_PERCENT;
 
     // Speech bubble - stretched to fill lower portion of panel
     SpeachBubble = new Object(L"SpeachBubble.png");
     Vector2 bubbleTexSize = SpeachBubble->GetTextureSize();
-
-    // Stretch bubble to fill the usable width and lower portion
-    float bubbleTargetWidth = usableWidth;
-    float bubbleTargetHeight = WIN_HEIGHT * 0.35f;
-
-    SpeachBubble->scale.x = bubbleTargetWidth / bubbleTexSize.x;
-    SpeachBubble->scale.y = bubbleTargetHeight / bubbleTexSize.y;
-    SpeachBubble->translation.x = panelCenterX;
-    SpeachBubble->translation.y = WIN_HEIGHT * 0.18f;
+    SpeachBubble->scale.x = UI_PANEL_USABLE_WIDTH / bubbleTexSize.x;
+    SpeachBubble->scale.y = (WIN_HEIGHT * UI_SCALE_35_PERCENT) / bubbleTexSize.y;
+    SpeachBubble->translation.x = UI_LEFT_CENTER_X;
+    SpeachBubble->translation.y = UI_POS_18_PERCENT;
 
     idleDialogues.push_back(L"It's quiet...");
     idleDialogues.push_back(L"Stay focused!");
@@ -56,7 +41,7 @@ ShootingLeftUI::ShootingLeftUI()
     hitDialogues.push_back(L"Argh!");
 
     // Larger font for better readability
-    FONT->Add("dialogue", L"Arial", Vector3(0, 0, 0), 24.0f,
+    FONT->Add("dialogue", L"Arial", Vector3(0, 0, 0), FONT_SIZE_DIALOGUE,
         DWRITE_PARAGRAPH_ALIGNMENT_CENTER,
         DWRITE_TEXT_ALIGNMENT_CENTER);
 
@@ -113,13 +98,13 @@ void ShootingLeftUI::PostRender()
 
     // Convert from game coords (bottom-left origin) to Direct2D coords (top-left origin)
     Vector2 textPos;
-    textPos.x = bubblePos.x;a
+    textPos.x = bubblePos.x;
     textPos.y = WIN_HEIGHT - bubblePos.y - bubbleHeight * 0.1f;
 
     // Text area with good margins for readability
     Vector2 textSize;
-    textSize.x = bubbleWidth * 0.75f;
-    textSize.y = bubbleHeight * 0.65f;
+    textSize.x = bubbleWidth * UI_SCALE_75_PERCENT;
+    textSize.y = bubbleHeight * UI_SCALE_65_PERCENT;
 
     FONT->RenderText(currentDialogue, "dialogue", textPos, textSize);
 }

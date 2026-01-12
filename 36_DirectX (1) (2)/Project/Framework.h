@@ -69,6 +69,36 @@ using namespace FMOD;
 #define GAME_CENTER_X     (WIN_WIDTH / 2.0f)           // 1024.0f - center of game area
 #define GAME_CENTER       Vector2(GAME_CENTER_X, WIN_HEIGHT / 2.0f)
 
+// UI Panel layout constants
+#define UI_PANEL_PADDING        (UI_SECTION_WIDTH * 0.05f)  // 25.6f - 5% padding
+#define UI_PANEL_USABLE_WIDTH   (UI_SECTION_WIDTH - 2.0f * UI_PANEL_PADDING) // 460.8f
+
+#define UI_LEFT_CENTER_X        (UI_SECTION_WIDTH * 0.5f)    // 256.0f - left panel center
+#define UI_RIGHT_CENTER_X       (WIN_WIDTH - UI_SECTION_WIDTH * 0.5f) // 1792.0f - right panel center
+
+// Common UI positioning percentages (of WIN_HEIGHT)
+#define UI_POS_10_PERCENT       (WIN_HEIGHT * 0.10f)   // 102.4f
+#define UI_POS_18_PERCENT       (WIN_HEIGHT * 0.18f)   // 184.32f
+#define UI_POS_20_PERCENT       (WIN_HEIGHT * 0.20f)   // 204.8f
+#define UI_POS_35_PERCENT       (WIN_HEIGHT * 0.35f)   // 358.4f
+#define UI_POS_50_PERCENT       (WIN_HEIGHT * 0.50f)   // 512.0f
+#define UI_POS_55_PERCENT       (WIN_HEIGHT * 0.55f)   // 563.2f
+#define UI_POS_70_PERCENT       (WIN_HEIGHT * 0.70f)   // 716.8f
+#define UI_POS_75_PERCENT       (WIN_HEIGHT * 0.75f)   // 768.0f
+#define UI_POS_85_PERCENT       (WIN_HEIGHT * 0.85f)   // 870.4f
+#define UI_POS_88_PERCENT       (WIN_HEIGHT * 0.88f)   // 900.096f
+
+// Common UI scaling percentages (of WIN_HEIGHT)
+#define UI_SCALE_35_PERCENT     0.35f                   // For bubble height
+#define UI_SCALE_75_PERCENT     0.75f                   // For face height, text width
+#define UI_SCALE_65_PERCENT     0.65f                   // For text height
+
+// Font sizes
+#define FONT_SIZE_TITLE         60.0f                   // Title text
+#define FONT_SIZE_DIALOGUE      24.0f                   // Dialogue text
+#define FONT_SIZE_UI_COUNTER    28.0f                   // Enemy counter
+#define FONT_SIZE_HINT          20.0f                   // Hint text
+
 #define DEVICE Device::GetInstance()->GetDevice()
 #define DC     Device::GetInstance()->GetDC()
 #define CAMERA Camera::GetInstance()

@@ -6,18 +6,18 @@ StartMenuScene::StartMenuScene()
 	// Full screen background to cover entire window
 	background = new Object(L"BackSky.png");
 	Vector2 bgTexSize = background->GetTextureSize();
-	background->translation = { WIN_WIDTH * 0.5f, WIN_HEIGHT * 0.5f };
+	background->translation = { GAME_CENTER_X, UI_POS_50_PERCENT };
 	background->scale = { WIN_WIDTH / bgTexSize.x, WIN_HEIGHT / bgTexSize.y };
 
 	backgroundAnim = new ShootingBackgroundAnim();
 
 	// Optional: Use ship image as title decoration
 	titleImage = new Object(L"ship.png");
-	titleImage->translation = { WIN_WIDTH * 0.5f, WIN_HEIGHT * 0.7f };
+	titleImage->translation = { GAME_CENTER_X, UI_POS_70_PERCENT };
 	titleImage->scale = { 3.0f, 3.0f };
 
 	// Add font styles for menu
-	FONT->Add("MenuTitle", L"D2Coding", Vector3(1.0f, 1.0f, 1.0f), 60.0f,
+	FONT->Add("MenuTitle", L"D2Coding", Vector3(1.0f, 1.0f, 1.0f), FONT_SIZE_TITLE,
 		DWRITE_PARAGRAPH_ALIGNMENT_CENTER, DWRITE_TEXT_ALIGNMENT_CENTER);
 	FONT->Add("MenuButton", L"D2Coding", Vector3(0.1f, 0.1f, 0.1f), 36.0f,
 		DWRITE_PARAGRAPH_ALIGNMENT_CENTER, DWRITE_TEXT_ALIGNMENT_CENTER);
@@ -25,12 +25,12 @@ StartMenuScene::StartMenuScene()
 		DWRITE_PARAGRAPH_ALIGNMENT_CENTER, DWRITE_TEXT_ALIGNMENT_CENTER);
 	FONT->Add("MenuExitHover", L"D2Coding", Vector3(0.6f, 0.0f, 0.0f), 36.0f,
 		DWRITE_PARAGRAPH_ALIGNMENT_CENTER, DWRITE_TEXT_ALIGNMENT_CENTER);
-	FONT->Add("MenuHint", L"D2Coding", Vector3(0.7f, 0.7f, 0.7f), 20.0f,
+	FONT->Add("MenuHint", L"D2Coding", Vector3(0.7f, 0.7f, 0.7f), FONT_SIZE_HINT,
 		DWRITE_PARAGRAPH_ALIGNMENT_CENTER, DWRITE_TEXT_ALIGNMENT_CENTER);
 
 	// Create Main Start Button with texture
 	startButton = new Button(L"New Game.png", L"", "MenuButton");
-	startButton->translation = { WIN_WIDTH * 0.5f, WIN_HEIGHT * 0.35f };
+	startButton->translation = { GAME_CENTER_X, UI_POS_35_PERCENT };
 	startButton->SetHoverColor(Vector4(0.8f, 0.9f, 1.0f, 1.0f));
 	startButton->SetClickColor(Vector4(0.6f, 0.7f, 0.8f, 1.0f));
 	startButton->SetOnClick([]() {
@@ -39,7 +39,7 @@ StartMenuScene::StartMenuScene()
 
 	// Create Exit Button with texture
 	exitButton = new Button(L"Exit.png", L"", "MenuButton");
-	exitButton->translation = { WIN_WIDTH * 0.5f, WIN_HEIGHT * 0.2f };
+	exitButton->translation = { GAME_CENTER_X, UI_POS_20_PERCENT };
 	exitButton->SetHoverColor(Vector4(1.0f, 0.8f, 0.8f, 1.0f));
 	exitButton->SetClickColor(Vector4(0.8f, 0.6f, 0.6f, 1.0f));
 	exitButton->SetOnClick([]() {
@@ -97,7 +97,7 @@ void StartMenuScene::PostRender()
 {
 	// Draw title text
 	FONT->RenderText(L"SHOOTING GAME", "MenuTitle",
-		{ WIN_WIDTH * 0.5f - 200.0f, WIN_HEIGHT * 0.85f - 30.0f }, { 400.0f, 60.0f });
+		{ GAME_CENTER_X - 200.0f, UI_POS_85_PERCENT - 30.0f }, { 400.0f, 60.0f });
 
 	// Render button text
 	startButton->PostRender();
@@ -105,5 +105,5 @@ void StartMenuScene::PostRender()
 
 	// Draw instruction
 	FONT->RenderText(L"Press ENTER or SPACE to start, ESC to exit", "MenuHint",
-		{ WIN_WIDTH * 0.5f - 250.0f, WIN_HEIGHT - 50.0f }, { 500.0f, 30.0f });
+		{ GAME_CENTER_X - 250.0f, WIN_HEIGHT - 50.0f }, { 500.0f, 30.0f });
 }

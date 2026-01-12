@@ -12,17 +12,12 @@ ShootingHPUI::ShootingHPUI()
     Vector2 emptyUVStart(0.75f, 0.0f);
     Vector2 emptyUVEnd(1.0f, 0.5f);
 
-    // Layout constants for right panel
-    float rightPanelWidth = UI_SECTION_WIDTH;
-    float rightPanelStartX = GAME_RIGHT;
-    float rightPanelCenterX = WIN_WIDTH - UI_SECTION_WIDTH * 0.5f;
-
     // Position hearts below the spawn counter text (which is at top)
-    float topY = WIN_HEIGHT * 0.88f;
+    float topY = UI_POS_88_PERCENT;
 
-    // Add padding for cleaner layout
-    float padding = rightPanelWidth * 0.08f;
-    float usableWidth = rightPanelWidth - 2.0f * padding;
+    // Add padding for cleaner layout (8% padding for hearts)
+    float padding = UI_SECTION_WIDTH * 0.08f;
+    float usableWidth = UI_SECTION_WIDTH - 2.0f * padding;
 
     // Calculate heart size to fill the panel evenly
     float slotWidth = usableWidth / MAX_HP;
@@ -31,7 +26,7 @@ ShootingHPUI::ShootingHPUI()
     for (int i = 0; i < MAX_HP; i++)
     {
         // Calculate X position: center of each slot
-        float slotCenterX = rightPanelStartX + padding + slotWidth * 0.5f + i * slotWidth;
+        float slotCenterX = GAME_RIGHT + padding + slotWidth * 0.5f + i * slotWidth;
 
         // Create filled heart with uniform scale (square aspect for hearts)
         filledHearts[i] = new Object(L"HeartVector.jpg", filledUVStart, filledUVEnd);
