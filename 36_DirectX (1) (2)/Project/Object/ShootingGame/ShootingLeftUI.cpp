@@ -60,6 +60,46 @@ ShootingLeftUI::ShootingLeftUI()
         DWRITE_PARAGRAPH_ALIGNMENT_CENTER,
         DWRITE_TEXT_ALIGNMENT_CENTER);
 
+    // Add decorative moons to fill blank spaces
+    // Small moon in top-left corner
+    Object* moon1 = new Object(L"BackgroundMoonSprite.png", Vector2(0.0f, 0.0f), Vector2(0.1f, 0.1f));
+    moon1->scale = Vector2(0.3f, 0.3f);
+    moon1->translation = Vector2(UI_SECTION_WIDTH * 0.15f, WIN_HEIGHT * 0.92f);
+    decorativeMoons.push_back(moon1);
+
+    // Small moon in top-right corner
+    Object* moon2 = new Object(L"BackgroundMoonSprite.png", Vector2(0.1f, 0.0f), Vector2(0.2f, 0.1f));
+    moon2->scale = Vector2(0.25f, 0.25f);
+    moon2->translation = Vector2(UI_SECTION_WIDTH * 0.85f, WIN_HEIGHT * 0.95f);
+    decorativeMoons.push_back(moon2);
+
+    // Small moon near bottom
+    Object* moon3 = new Object(L"BackgroundMoonSprite.png", Vector2(0.2f, 0.0f), Vector2(0.3f, 0.1f));
+    moon3->scale = Vector2(0.28f, 0.28f);
+    moon3->translation = Vector2(UI_SECTION_WIDTH * 0.12f, WIN_HEIGHT * 0.08f);
+    decorativeMoons.push_back(moon3);
+
+    // Decorative stars/sparkles using small shields
+    Object* star1 = new Object(L"EShield.png");
+    star1->scale = Vector2(0.12f, 0.12f);
+    star1->translation = Vector2(UI_SECTION_WIDTH * 0.88f, WIN_HEIGHT * 0.75f);
+    decorativeStars.push_back(star1);
+
+    Object* star2 = new Object(L"EShield.png");
+    star2->scale = Vector2(0.08f, 0.08f);
+    star2->translation = Vector2(UI_SECTION_WIDTH * 0.08f, WIN_HEIGHT * 0.65f);
+    decorativeStars.push_back(star2);
+
+    Object* star3 = new Object(L"EShield.png");
+    star3->scale = Vector2(0.1f, 0.1f);
+    star3->translation = Vector2(UI_SECTION_WIDTH * 0.90f, WIN_HEIGHT * 0.35f);
+    decorativeStars.push_back(star3);
+
+    Object* star4 = new Object(L"EShield.png");
+    star4->scale = Vector2(0.07f, 0.07f);
+    star4->translation = Vector2(UI_SECTION_WIDTH * 0.10f, WIN_HEIGHT * 0.25f);
+    decorativeStars.push_back(star4);
+
     SetRandomIdleDialogue();
 }
 
@@ -68,6 +108,12 @@ ShootingLeftUI::~ShootingLeftUI()
     delete BackgroundPanel;
     delete SpeachBubble;
     delete CharacterFace;
+
+    // Clean up decorative elements
+    for (auto moon : decorativeMoons)
+        delete moon;
+    for (auto star : decorativeStars)
+        delete star;
 }
 
 void ShootingLeftUI::Update()
@@ -75,6 +121,12 @@ void ShootingLeftUI::Update()
     BackgroundPanel->Update();
     CharacterFace->Update();
     SpeachBubble->Update();
+
+    // Update decorative elements
+    for (auto moon : decorativeMoons)
+        moon->Update();
+    for (auto star : decorativeStars)
+        star->Update();
 
     dialogueTimer += Time::Delta();
 
@@ -100,8 +152,17 @@ void ShootingLeftUI::Update()
 void ShootingLeftUI::Render()
 {
     BackgroundPanel->Render();
+
+    // Render decorative moons behind main elements
+    for (auto moon : decorativeMoons)
+        moon->Render();
+
     CharacterFace->Render();
     SpeachBubble->Render();
+
+    // Render decorative stars in front for sparkle effect
+    for (auto star : decorativeStars)
+        star->Render();
 }
 
 void ShootingLeftUI::PostRender()
@@ -113,7 +174,7 @@ void ShootingLeftUI::PostRender()
 
     // Convert from game coords (bottom-left origin) to Direct2D coords (top-left origin)
     Vector2 textPos;
-    textPos.x = bubblePos.x;a
+    textPos.x = bubblePos.x;
     textPos.y = WIN_HEIGHT - bubblePos.y - bubbleHeight * 0.1f;
 
     // Text area with good margins for readability

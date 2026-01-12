@@ -27,6 +27,10 @@ private:
     Object* MonitorScreen;
     RightCharacterImages* RightCharacterImages1;
     ShootingEnemyManager* enemyManager = nullptr;
+
+    // Decorative UI elements to fill blank spaces
+    vector<Object*> decorativeMoons;
+    vector<Object*> decorativeStars;
     void StartHitEffect();
     void EndHitEffect();
     void GetHitEffect();

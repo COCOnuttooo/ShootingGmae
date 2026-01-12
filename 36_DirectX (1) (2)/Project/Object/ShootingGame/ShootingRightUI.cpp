@@ -86,6 +86,51 @@ ShootingRightUI::ShootingRightUI()
         Gauge->translation.y = gaugeY;
         Gauges.push_back(Gauge);
     }
+
+    // Add decorative moons to fill blank spaces
+    // Small moon in top-left corner
+    Object* moon1 = new Object(L"BackgroundMoonSprite.png", Vector2(0.3f, 0.0f), Vector2(0.4f, 0.1f));
+    moon1->scale = Vector2(0.28f, 0.28f);
+    moon1->translation = Vector2(rightPanelCenterX - usableWidth * 0.35f, WIN_HEIGHT * 0.93f);
+    decorativeMoons.push_back(moon1);
+
+    // Small moon in top-right corner
+    Object* moon2 = new Object(L"BackgroundMoonSprite.png", Vector2(0.4f, 0.0f), Vector2(0.5f, 0.1f));
+    moon2->scale = Vector2(0.32f, 0.32f);
+    moon2->translation = Vector2(rightPanelCenterX + usableWidth * 0.38f, WIN_HEIGHT * 0.96f);
+    decorativeMoons.push_back(moon2);
+
+    // Small moon near bottom
+    Object* moon3 = new Object(L"BackgroundMoonSprite.png", Vector2(0.5f, 0.0f), Vector2(0.6f, 0.1f));
+    moon3->scale = Vector2(0.26f, 0.26f);
+    moon3->translation = Vector2(rightPanelCenterX + usableWidth * 0.40f, WIN_HEIGHT * 0.05f);
+    decorativeMoons.push_back(moon3);
+
+    // Decorative stars/sparkles using small shields
+    Object* star1 = new Object(L"EShield.png");
+    star1->scale = Vector2(0.11f, 0.11f);
+    star1->translation = Vector2(rightPanelCenterX - usableWidth * 0.42f, WIN_HEIGHT * 0.78f);
+    decorativeStars.push_back(star1);
+
+    Object* star2 = new Object(L"EShield.png");
+    star2->scale = Vector2(0.09f, 0.09f);
+    star2->translation = Vector2(rightPanelCenterX + usableWidth * 0.40f, WIN_HEIGHT * 0.72f);
+    decorativeStars.push_back(star2);
+
+    Object* star3 = new Object(L"EShield.png");
+    star3->scale = Vector2(0.08f, 0.08f);
+    star3->translation = Vector2(rightPanelCenterX - usableWidth * 0.38f, WIN_HEIGHT * 0.38f);
+    decorativeStars.push_back(star3);
+
+    Object* star4 = new Object(L"EShield.png");
+    star4->scale = Vector2(0.10f, 0.10f);
+    star4->translation = Vector2(rightPanelCenterX + usableWidth * 0.42f, WIN_HEIGHT * 0.22f);
+    decorativeStars.push_back(star4);
+
+    Object* star5 = new Object(L"EShield.png");
+    star5->scale = Vector2(0.07f, 0.07f);
+    star5->translation = Vector2(rightPanelCenterX - usableWidth * 0.40f, WIN_HEIGHT * 0.15f);
+    decorativeStars.push_back(star5);
 }
 
 ShootingRightUI::~ShootingRightUI()
@@ -100,6 +145,12 @@ ShootingRightUI::~ShootingRightUI()
     {
         delete element;
     }
+
+    // Clean up decorative elements
+    for (auto moon : decorativeMoons)
+        delete moon;
+    for (auto star : decorativeStars)
+        delete star;
 }
 
 void ShootingRightUI::Update()
@@ -122,11 +173,22 @@ void ShootingRightUI::Update()
     InteriorImage_Alert->Update();
     MonitorScreen->Update();
     RightCharacterImages1->Update();
+
+    // Update decorative elements
+    for (auto moon : decorativeMoons)
+        moon->Update();
+    for (auto star : decorativeStars)
+        star->Update();
 }
 
 void ShootingRightUI::Render()
 {
     BackgroundPanel->Render();
+
+    // Render decorative moons behind main elements
+    for (auto moon : decorativeMoons)
+        moon->Render();
+
     if (IsIdleState)
     {
         InteriorImage_Alert->Render();
@@ -141,6 +203,10 @@ void ShootingRightUI::Render()
     //RenderScoreScreen();
     RightCharacterImages1->Render();
     Gauges[GaugeIndex]->Render();
+
+    // Render decorative stars in front for sparkle effect
+    for (auto star : decorativeStars)
+        star->Render();
 }
 
 void ShootingRightUI::StartHitEffect()

@@ -26,6 +26,10 @@ private:
     Object* SpeachBubble;
     Object* CharacterFace;
 
+    // Decorative UI elements to fill blank spaces
+    vector<Object*> decorativeMoons;
+    vector<Object*> decorativeStars;
+
     DialogueState currentState = DIALOGUE_IDLE;
     wstring currentDialogue;
 
