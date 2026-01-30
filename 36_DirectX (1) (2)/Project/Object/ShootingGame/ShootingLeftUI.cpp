@@ -113,7 +113,7 @@ void ShootingLeftUI::PostRender()
 
     // Convert from game coords (bottom-left origin) to Direct2D coords (top-left origin)
     Vector2 textPos;
-    textPos.x = bubblePos.x;a
+    textPos.x = bubblePos.x;
     textPos.y = WIN_HEIGHT - bubblePos.y - bubbleHeight * 0.1f;
 
     // Text area with good margins for readability

@@ -2,27 +2,27 @@
 <Project>
   <ProjectOutputs>
     <ProjectOutput>
-      <FullPath>C:\Users\Park\Desktop\ShootingGame\36_DirectX (1) (2)\x64\Release\Project.exe</FullPath>
+      <FullPath>C:\Users\Park\Desktop\ShootingGmae\36_DirectX (1) (2)\x64\Release\Project.exe</FullPath>
     </ProjectOutput>
   </ProjectOutputs>
   <ContentFiles>
     <ContentFile>
-      <FullPath>C:\Users\Park\Desktop\ShootingGame\36_DirectX (1) (2)\x64\Release\PixelLine.cso</FullPath>
+      <FullPath>C:\Users\Park\Desktop\ShootingGmae\36_DirectX (1) (2)\x64\Release\PixelLine.cso</FullPath>
     </ContentFile>
     <ContentFile>
-      <FullPath>C:\Users\Park\Desktop\ShootingGame\36_DirectX (1) (2)\x64\Release\PixelTexture.cso</FullPath>
+      <FullPath>C:\Users\Park\Desktop\ShootingGmae\36_DirectX (1) (2)\x64\Release\PixelTexture.cso</FullPath>
     </ContentFile>
     <ContentFile>
-      <FullPath>C:\Users\Park\Desktop\ShootingGame\36_DirectX (1) (2)\x64\Release\PixelTutorial.cso</FullPath>
+      <FullPath>C:\Users\Park\Desktop\ShootingGmae\36_DirectX (1) (2)\x64\Release\PixelTutorial.cso</FullPath>
     </ContentFile>
     <ContentFile>
-      <FullPath>C:\Users\Park\Desktop\ShootingGame\36_DirectX (1) (2)\x64\Release\VertexLine.cso</FullPath>
+      <FullPath>C:\Users\Park\Desktop\ShootingGmae\36_DirectX (1) (2)\x64\Release\VertexLine.cso</FullPath>
     </ContentFile>
     <ContentFile>
-      <FullPath>C:\Users\Park\Desktop\ShootingGame\36_DirectX (1) (2)\x64\Release\VertexTexture.cso</FullPath>
+      <FullPath>C:\Users\Park\Desktop\ShootingGmae\36_DirectX (1) (2)\x64\Release\VertexTexture.cso</FullPath>
     </ContentFile>
     <ContentFile>
-      <FullPath>C:\Users\Park\Desktop\ShootingGame\36_DirectX (1) (2)\x64\Release\VertexTutorial.cso</FullPath>
+      <FullPath>C:\Users\Park\Desktop\ShootingGmae\36_DirectX (1) (2)\x64\Release\VertexTutorial.cso</FullPath>
     </ContentFile>
   </ContentFiles>
   <SatelliteDlls />
